@@ -49,11 +49,6 @@
       "groupName": "testing library"
     },
     {
-      "description": "Group Oxc packages",
-      "matchPackagePatterns": ["^oxlint", "^@oxlint/", "^oxfmt"],
-      "groupName": "oxc"
-    },
-    {
       "description": "Group TypeScript type definitions",
       "matchPackagePatterns": ["^@types/"],
       "groupName": "typescript types"

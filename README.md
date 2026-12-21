@@ -1,13 +1,13 @@
 # My Vite Starter
 
-A minimal, modern React + Vite starter template using Bun, TypeScript, Tailwind CSS, Oxlint, Oxfmt, mise, and hk. Ideal for rapid prototyping and modern web development.
+A minimal, modern React + Vite starter template using Bun, TypeScript, Tailwind CSS, mise, and hk. Ideal for rapid prototyping and modern web development.
 
 ## Features
 
 - ⚡️ Fast development with [Vite](https://vite.dev/) and [SWC](https://swc.rs/)
 - ⚛️ [React 19](https://react.dev/) with [TypeScript](https://www.typescriptlang.org/)
 - 🎨 [Tailwind CSS 4](https://tailwindcss.com/) for utility-first styling
-- 🧹 [Oxlint](https://oxc.rs/docs/guide/usage/linter) and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) for code quality and formatting
+- 🧹 [Bun](https://bun.sh/) `fmt`, `lint`, and `check` for formatting, linting, and type checking
 - 🧪 [Bun](https://bun.sh/) for package management and testing
 
 ## Quick Start
@@ -37,19 +37,21 @@ bun test
 ## Scripts
 
 - `bun dev` – Start the development server
-- `bun run build` – Build for production
+- `bun run build` – Type-check with `bun check -b`, then build for production
 - `bun test` – Run tests
-- `bun lint` – Lint the codebase
-- `bun format` – Format the codebase
-- `mise run check` – Lint and format-check via [hk](https://hk.jdx.dev/)
-- `mise run fix` – Auto-fix lint and format via hk
+- `bun lint` – Lint the codebase (`--allow-unsupported` keeps the existing `react/react-compiler` rule from failing the run)
+- `bun fmt` – Format the codebase
+- `bun check -b` – Type-check the project references
+- `mise run check` – Format, lint, and type-check via [hk](https://hk.jdx.dev/)
+- `mise run fix` – Auto-fix format and lint via hk
 
 ## Tooling
 
-- **Tool versions:** [mise](https://mise.jdx.dev/) pins Bun and hk in `mise.toml`
-- **Git hooks:** [hk](https://hk.jdx.dev/) runs Oxfmt and Oxlint on commit/push (replaces husky + lint-staged). The `sync-hk-version` step rewrites `hk.pkl` from the `hk` pin in `mise.toml` and stages that file on commit
+- **Tool versions:** [mise](https://mise.jdx.dev/) pins Bun 1.5.0 and hk 2.18.0 in `mise.toml`
+- **Git hooks:** [hk](https://hk.jdx.dev/) runs `bun fmt`, `bun lint`, and `bun check` on commit/push (replaces husky + lint-staged). The `sync-hk-version` step rewrites `hk.pkl` from the `hk` pin in `mise.toml` and stages that file on commit
 - **Dependency updates:** Renovate treats the `hk.pkl` package URLs and `min_hk_version` as the same `hk` release as `mise.toml`, so bot bumps update both files
-- **Linting:** Uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) correctness defaults with TypeScript, React, Unicorn, and Oxc plugins (React Compiler diagnostics enforced as errors)
-- **Formatting:** Uses [Oxfmt](https://oxc.rs/docs/guide/usage/formatter)
+- **Linting:** Uses `bun lint` with the existing [Oxlint](https://oxc.rs/docs/guide/usage/linter) config (`.oxlintrc.json`): correctness defaults with TypeScript, React, Unicorn, and Oxc plugins. `react/react-compiler` stays in the config; Bun 1.5.0 does not run that rule, so lint uses `--allow-unsupported`
+- **Formatting:** Uses `bun fmt` with the existing [Oxfmt](https://oxc.rs/docs/guide/usage/formatter) config (`.oxfmtrc.json`)
+- **Type checking:** Uses `bun check` in place of `tsc`
 - **Testing:** Uses Bun's test runner with Testing Library and jest-dom matchers
 - **Styling:** Tailwind CSS is imported globally via `src/index.css`
