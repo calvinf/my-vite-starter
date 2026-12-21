@@ -1,7 +1,7 @@
-amends "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.15.0/hk@2.15.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
-min_hk_version = "2.15.0"
+min_hk_version = "2.18.0"
 
 local linters = new Mapping<String, Step> {
   ["sync-hk-version"] {
@@ -11,9 +11,28 @@ local linters = new Mapping<String, Step> {
     check = "bun scripts/sync-hk-version.ts --check"
     fix = "bun scripts/sync-hk-version.ts"
   }
-  ["oxfmt"] = Builtins.oxfmt
-  ["oxlint"] = (Builtins.ox_lint) {
-    depends = List("oxfmt")
+  ["bun-fmt"] = Builtins.bun_fmt
+  ["bun-lint"] {
+    glob = List(
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.cjs",
+      "**/*.ts",
+      "**/*.mts",
+      "**/*.cts",
+      "**/*.jsx",
+      "**/*.tsx",
+      "**/*.vue",
+      "**/*.svelte",
+      "**/*.astro",
+    )
+    check = "bun lint --no-script --allow-unsupported {{files}}"
+    fix = "bun lint --no-script --allow-unsupported --fix {{files}}"
+    depends = List("bun-fmt")
+  }
+  ["bun-check"] = (Builtins.bun_check) {
+    check = "bun check --no-script --no-pretty -b"
+    depends = List("bun-lint")
   }
 }
 

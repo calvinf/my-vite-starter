@@ -1,25 +1,10 @@
 {
   "biome.enabled": false,
-
-  "oxc.fmt.configPath": ".oxfmtrc.json",
-  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
-
-  "[javascript][javascriptreact][typescript][typescriptreact]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": true
-  },
-  "[html][css][scss][json][jsonc][markdown]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": true
-  },
   "[typescriptreact][typescript]": {
     "editor.codeActionsOnSave": {
       "source.organizeImports": "never"
     }
-  },
-  "editor.codeActionsOnSave": {
-    "source.fixAll.oxc": "explicit"
   },
   "css.validate": false,
   "tailwindCSS.validate": true,
