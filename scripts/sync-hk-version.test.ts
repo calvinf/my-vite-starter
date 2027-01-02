@@ -23,6 +23,19 @@ run = "hk check --all"
     expect(version).toBe('2.0.1');
   });
 
+  test('reads the hk version from a tools table pin', () => {
+    const version = hkVersionFromMiseToml(`
+[tools]
+bun = "1.5.0"
+hk = { version = "2.20.0", workflow = [
+  "release.yml",
+  "release.yml@refs/heads/main",
+] }
+`);
+
+    expect(version).toBe('2.20.0');
+  });
+
   test('ignores hk mentions outside [tools]', () => {
     const version = hkVersionFromMiseToml(`
 hk = "9.9.9"
