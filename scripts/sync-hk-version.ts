@@ -23,18 +23,23 @@ export function hkVersionFromMiseToml(source: string): string {
     const assignment = trimmed.match(/^hk\s*=\s*(.+?)(?:\s+#.*)?$/);
     if (!assignment) continue;
 
-    const quoted = assignment[1].match(/^["']([^"']+)["']$/);
-    if (!quoted) {
+    const value = assignment[1];
+    const quoted = value.match(/^["']([^"']+)["']$/);
+    const tableVersion = value.match(
+      /^\{[\s\S]*\bversion\s*=\s*["']([^"']+)["']/,
+    );
+    const version = quoted?.[1] ?? tableVersion?.[1];
+    if (!version) {
       throw new Error(
-        `mise.toml hk pin must be a quoted version, found ${assignment[1]}`,
+        `mise.toml hk pin must be a quoted version, found ${value}`,
       );
     }
-    if (!RELEASE_VERSION.test(quoted[1])) {
+    if (!RELEASE_VERSION.test(version)) {
       throw new Error(
-        `mise.toml pins hk as "${quoted[1]}". hk.pkl package URLs need a full X.Y.Z release.`,
+        `mise.toml pins hk as "${version}". hk.pkl package URLs need a full X.Y.Z release.`,
       );
     }
-    return quoted[1];
+    return version;
   }
 
   throw new Error('mise.toml has no hk version under [tools]');
